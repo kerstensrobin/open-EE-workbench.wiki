@@ -44,6 +44,58 @@ Cards show a connection status dot (amber = pending, green = connected, red = er
 
 ---
 
+## Bench state — save, load, reset
+
+Once instruments are connected, a state bar appears above the instrument grid with three actions.
+
+### Save state
+
+Type a name in the field and click **Save state**. The current settings of all connected PSUs and AWGs are snapshotted and saved to `workbench_states/<name>.json`:
+
+- **PSU** — voltage setpoint and current limit per channel
+- **AWG** — waveform function, frequency, amplitude, and offset per channel
+
+Output enable states are always saved as *off* — a deliberate safety choice so that loading a state never unexpectedly energises outputs. Turn outputs on manually after confirming the loaded settings look correct.
+
+### Load state
+
+Click **Load state** to open a picker that lists all saved states with their instrument summary and timestamp. Select a state and click **Load** — the settings are applied to the matching connected instruments immediately, without reconnecting. Instruments not present in the saved state are left untouched.
+
+Each entry in the list has a **✕** button to permanently delete that state.
+
+### Reset all
+
+Click **Reset all** (with confirmation) to drive all connected instruments to safe defaults:
+
+- **PSU** — all channels set to 0 V / 100 mA limit, outputs off
+- **AWG** — all outputs off, instrument reset
+
+This is the GUI equivalent of `python core/setWorkbench.py --reset-bench`.
+
+### State files
+
+Saved states live in `workbench_states/` at the project root as plain JSON. The format is compatible with `setWorkbench.py` config files and can be edited manually or shared between setups:
+
+```json
+{
+  "name": "preamp_bias",
+  "saved_at": "2026-06-08T14:30:00",
+  "summary": "PSU EDU36311A, AWG EDU33211A",
+  "instruments": {
+    "USB0::0x2A8D::0x3602::MY12345::INSTR": {
+      "type": "psu",
+      "model": "EDU36311A",
+      "outputs": [
+        { "channel": 1, "voltage": 12.0, "current_limit": 0.5, "enabled": false },
+        { "channel": 2, "voltage": -5.0, "current_limit": 0.2, "enabled": false }
+      ]
+    }
+  }
+}
+```
+
+---
+
 ## Manual instrument assignment
 
 If an instrument is not automatically recognised (no match in eewBackbone), its card shows an **Assign instrument…** button. For any recognised instrument, hover its card to reveal a **✎** edit button. Both open the same assignment picker:

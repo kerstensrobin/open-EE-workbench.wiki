@@ -25,7 +25,9 @@ python core/nachoVisa.py --debug                # verbose output
 
 ## core/setWorkbench.py — Apply instrument state
 
-Drives all instruments in the active workbench to a specified state defined in `core/workbench_config.json`.
+Drives all instruments in the active workbench to a specified state defined in a config JSON file.
+
+> **GUI equivalent:** The **Save state / Load state / Reset all** bar in the Workbench tab covers the same workflow interactively. Use `setWorkbench.py` for headless / scripted operation or when the GUI is not running. See [[Workbench and Instruments#bench-state--save-load-reset]].
 
 ```bash
 python core/setWorkbench.py                     # apply workbench_config.json
@@ -33,7 +35,7 @@ python core/setWorkbench.py --set foo.json      # apply a specific config file
 python core/setWorkbench.py --reset-bench       # safe defaults on all instruments
 ```
 
-`--reset-bench` zeroes outputs and disables all channels without needing a config file.
+`--reset-bench` zeroes outputs and disables all channels without needing a config file. The state files saved by the GUI (`workbench_states/*.json`) use a compatible format and can be passed to `--set`.
 
 **Config format:**
 
