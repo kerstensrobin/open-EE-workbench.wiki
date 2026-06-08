@@ -14,7 +14,7 @@ Built on PyVISA and PyVISA-py with SCPI dialect coverage across 69 instrument fa
 | [[Workbench and Instruments]] | Workbench files, instrument roles, the GUI workbench tab, manual assignment |
 | [[Test Types]] | Engineering context for every test: what it measures and when to use it |
 | [[Automation Tests]] | Built-in parametric tests: DC sweep, PSU interrupt, AC sweep, DMM logger |
-| [[Plot Specific]] | Transistor characterisation: Static Characteristic (IV Curve) and Transfer Characteristic |
+| [[Plot Specific]] | Datasheet-style plots with live canvas output — IV Curve, Transfer Characteristic, and future characterisation tests |
 | [[Sandbox]] | Building custom tests with the column-based pipeline editor |
 | [[eewBackbone Reference]] | SCPI command database: structure, inheritance, adding new instruments |
 | [[CLI Scripts]] | nachoVisa.py, setWorkbench.py, and standalone scripts |

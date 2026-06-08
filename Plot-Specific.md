@@ -1,6 +1,10 @@
 # Plot Specific
 
-The **Plot Specific** tab contains purpose-built transistor characterisation tests. Unlike the generic Automation tests, these render a live canvas plot as data arrives and are designed around the specific shape of BJT and FET characteristic curves.
+The **Plot Specific** tab houses tests that each produce a specific, well-defined plot — the kind of curve you would find in a component datasheet or characterisation report. Unlike the generic Automation tests (which produce configurable data tables), each test here has a fixed, opinionated output: known axis meanings, a live canvas, and a result you can read directly without post-processing.
+
+The intent is that any time a characterisation task has a canonical plot shape — transistor output curves, gain vs frequency, dropout voltage vs load, efficiency map — it gets its own card here rather than being approximated through the general automation framework.
+
+**Currently implemented:** Static Characteristic (IV Curve) and Transfer Characteristic for BJT and FET devices.
 
 Select **FET** or **BJT** with the toggle in the top-right corner. The labels, axis names, and default parameter values update accordingly.
 

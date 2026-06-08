@@ -98,6 +98,16 @@ Applies a waveform from an AWG, autoscales the scope, and automatically measures
 
 ---
 
+---
+
+## About the Plot Specific tab
+
+The tests below live in the **Plot Specific** tab rather than the Automation tab because each one produces a specific, well-defined plot with a canonical shape — the kind of curve you would find in a component datasheet. The axis meanings are fixed, the output is rendered as a live canvas during the sweep, and the result can be read directly without post-processing.
+
+The Automation tab covers generic parametric tests where the output columns and chart are user-configurable. Plot Specific covers tests where the measurement itself defines what the plot should look like.
+
+---
+
 ## Static Characteristic (IV Curve)
 
 **Tab:** Plot Specific → Static Characteristic  
@@ -143,6 +153,8 @@ Holds the collector/drain at a fixed bias voltage and sweeps the base-emitter (V
 A general-purpose parametric test builder. You define the loops (what to sweep and how) and the actions (what to measure at each step). Any combination of instruments can be used.
 
 **Why:** The built-in tests cover common measurement patterns, but engineering work constantly throws up variations — three nested loops instead of two, a settle-until-stable step before each measurement, logging three quantities simultaneously, or a sequence that doesn't fit any standard template. The Sandbox exists for everything else.
+
+**Where it fits:** If a test you build in the Sandbox keeps proving useful and produces a well-defined, recognisable plot, it is a good candidate for promotion to the Plot Specific tab as a first-class test with its own card and live canvas.
 
 **Examples of what can be built:**
 - A 3D efficiency map sweeping both input voltage and output load current
