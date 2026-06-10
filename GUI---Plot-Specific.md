@@ -12,6 +12,8 @@ Select **FET** or **BJT** with the toggle in the top-right corner. The labels, a
 
 ## Static Characteristic (IV Curve)
 
+![Static Characteristic (IV Curve)](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/staticchar.png)
+
 Sweeps the collector/drain voltage (V_CE or V_DS) across a range while holding base/gate drive at a series of fixed levels. Plots a family of I_C / I_D curves — one per base/gate step.
 
 **Drain / Collector (inner, swept):**
@@ -49,6 +51,8 @@ The Y-axis is fixed to **0 – I_limit** during the sweep for a stable display. 
 ---
 
 ## Transfer Characteristic
+
+![Transfer Characteristic](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/transferchar.png)
 
 Sweeps the gate/base voltage (V_BE or V_GS) at a single fixed collector/drain bias voltage. Plots I_C / I_D vs gate/base voltage — the transistor's transconductance curve.
 

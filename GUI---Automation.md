@@ -6,6 +6,8 @@ The **Automation** tab provides a set of ready-made parametric tests that work w
 
 ## DC Sweep
 
+![DC Sweep](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/dcsweep.png)
+
 Sweeps one or more PSU channels across a voltage or current range and records measurements at each step.
 
 **Sweep modes:**
@@ -23,6 +25,8 @@ Sweeps one or more PSU channels across a voltage or current range and records me
 
 ## PSU Interrupt Transient
 
+![PSU Interrupt Transient](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/psuinterrupt.png)
+
 Captures the transient response of a circuit when the supply voltage is interrupted or stepped.
 
 The outer loop sweeps interrupt duration (or a second voltage level); the inner loop is triggered by time. A scope captures the response waveform; the PSU drives the interrupt sequence.
@@ -30,6 +34,8 @@ The outer loop sweeps interrupt duration (or a second voltage level); the inner 
 ---
 
 ## AC Frequency Sweep
+
+![AC Frequency Sweep](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/acsweep.png)
 
 Steps an AWG/FGen through a frequency range while measuring amplitude at each step with a scope or DMM. Produces a Bode-style amplitude-vs-frequency table.
 

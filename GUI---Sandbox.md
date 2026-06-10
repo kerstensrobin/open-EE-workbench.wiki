@@ -20,6 +20,8 @@ The **Sandbox** tab lets you build arbitrary parametric test sequences without w
 - **Loop columns** (left = outermost, right = innermost) — each sweeps one instrument parameter. Total rows = product of all loop sizes.
 - **Actions** run once per combination of loop values, top-to-bottom.
 
+![Sandbox tab](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/sandbox.png)
+
 ---
 
 ## Loop block fields
