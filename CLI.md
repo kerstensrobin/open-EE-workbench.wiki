@@ -82,7 +82,7 @@ These run independently without the GUI.
 
 ## Writing your own scripts
 
-`open_by_role()` returns an `Instrument` object — the PyVISA resource and its eewBackbone family bundled together. Call `.dispatch()` to send operations; the instrument already knows which SCPI commands to use.
+`open_by_role()` returns an `Instrument` object — the open VISA connection and the SCPI command set for that specific instrument, bundled together. Use `.scpi_dispatch()` to send named operations; it looks up the correct SCPI strings in `eewBackbone.json`, fills in any placeholders, and sends them over the connection.
 
 ```python
 import pyvisa
@@ -93,22 +93,24 @@ from workbench import load_workbench, open_by_role
 wb = load_workbench()
 rm = pyvisa.ResourceManager("@py")
 
-# open_by_role finds the instrument by its "role" field in the workbench JSON
-# and looks up its SCPI family from the stored family_id — no IDN query needed.
+# open_by_role opens the VISA connection for the instrument with that role and
+# loads its SCPI command set from eewBackbone.json using the family_id stored
+# in the workbench file (written there when the bench was scanned with nachoVisa.py).
 psu = open_by_role(rm, wb, "psu")
 dmm = open_by_role(rm, wb, "dmm")
 
-# .dispatch() sends an eewBackbone operation and returns the query response (or None).
-# The instrument already knows its own command set — no family argument needed.
-psu.dispatch("set_current_limit", ch=1, value="0.5")  # 500 mA limit
-psu.dispatch("output_on", ch=1)
+# scpi_dispatch("operation", placeholder=value, ...) sends the SCPI command(s)
+# for that operation and returns the response string for queries, or None for writes.
+# Operation names and their SCPI expansions are defined in core/eewBackbone.json.
+psu.scpi_dispatch("set_current_limit", ch=1, value="0.5")  # 500 mA limit
+psu.scpi_dispatch("output_on", ch=1)
 
 for v in range(1, 6):
-    psu.dispatch("set_voltage", ch=1, value=str(v))
-    reading = dmm.dispatch("measure_vdc")
+    psu.scpi_dispatch("set_voltage", ch=1, value=str(v))
+    reading = dmm.scpi_dispatch("measure_vdc")
     print(f"V_set={v} V   V_meas={float(reading):.4f} V")
 
-psu.dispatch("output_off", ch=1)
+psu.scpi_dispatch("output_off", ch=1)
 ```
 
 The `Instrument` wrapper is transparent — `.write()`, `.query()`, `.timeout`, and all other PyVISA attributes pass straight through to the underlying resource, so raw SCPI access works the same as before when you need it.
