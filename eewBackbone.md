@@ -87,6 +87,10 @@ Low-level: resolves a single command spec (string, list, or dict) into steps.
 
 ## Inheritance
 
+Most instrument categories share a common SCPI structure — particularly within the IEEE 488.2 / SCPI-1999 standard — but vendors diverge on command syntax, parameter formats, and supported feature sets. To avoid duplicating large command sets, families use inheritance to express "this instrument is like that one, except for these differences."
+
+**Keysight families are used as the canonical base.** Keysight instruments follow the SCPI standard closely and have well-documented command sets, so they serve as the reference definition for each instrument type. Other vendors (Rigol, Siglent, Tektronix, etc.) inherit from the relevant Keysight family and override only the commands where their syntax differs.
+
 Derived families declare `"inherits": "parent_id"` and optionally `"overrides"`:
 
 ```json
@@ -108,6 +112,8 @@ Derived families declare `"inherits": "parent_id"` and optionally `"overrides"`:
 - A key not in the parent **adds** a new command
 
 `classify()` always returns a fully merged family — callers never need to walk the inheritance chain.
+
+When adding a non-Keysight instrument, the recommended approach is to find the closest Keysight family for that instrument type, inherit from it, and override only the commands that differ. This keeps entries compact and makes divergences from the standard explicit.
 
 ---
 
