@@ -82,27 +82,50 @@ These run independently without the GUI.
 
 ## Writing your own scripts
 
-Use `workbench.py` helpers to find instruments by role:
+The pattern for every script is: load the workbench → open instruments by role → classify each instrument → dispatch SCPI commands through `get_command`.
 
 ```python
 import pyvisa
 from workbench import load_workbench, open_by_role
-from eewBackbone import get_command
+from eewBackbone import classify, get_command
 
-wb  = load_workbench()              # active workbench
-rm  = pyvisa.ResourceManager("@py")
+# Load the active workbench (workbenches/active.json).
+# Pass a name to use a different one: load_workbench("portable_rig")
+wb = load_workbench()
+rm = pyvisa.ResourceManager("@py")
 
+# open_by_role finds the instrument whose "role" field matches in the workbench JSON.
+# Scripts stay portable — no hardcoded USB resource strings or IP addresses.
 psu = open_by_role(rm, wb, "psu")
-# find the family for SCPI dispatch
-from eewBackbone import classify
-idn = psu.query("*IDN?")
-fam = classify(idn)
+dmm = open_by_role(rm, wb, "dmm")
 
-for action, scpi in get_command(fam, "set_voltage", ch=1, value="5.0"):
-    if action == "write":
-        psu.write(scpi)
-    elif action == "query":
-        print(psu.query(scpi))
+# classify() matches the *IDN? response to a family in eewBackbone.json
+# and returns the full resolved command set for that specific instrument.
+psu_fam = classify(psu.query("*IDN?"))
+dmm_fam = classify(dmm.query("*IDN?"))
+
+
+def dispatch(instr, family, operation, **kwargs):
+    """Run one operation; return the query response, or None for write-only ops."""
+    result = None
+    for action, scpi in get_command(family, operation, **kwargs):
+        if action == "write":
+            instr.write(scpi)
+        elif action == "query":
+            result = instr.query(scpi)
+    return result
+
+
+# Example: step PSU channel 1 from 1 V to 5 V, log DMM voltage at each point
+dispatch(psu, psu_fam, "set_current_limit", ch=1, value="0.5")  # 500 mA limit
+dispatch(psu, psu_fam, "output_on", ch=1)
+
+for v in range(1, 6):
+    dispatch(psu, psu_fam, "set_voltage", ch=1, value=str(v))
+    reading = dispatch(dmm, dmm_fam, "measure_vdc")  # returns the query response string
+    print(f"V_set={v} V   V_meas={float(reading):.4f} V")
+
+dispatch(psu, psu_fam, "output_off", ch=1)
 ```
 
-This pattern is instrument-agnostic — the same script works on any PSU family that defines `set_voltage`.
+Because all SCPI commands go through `eewBackbone.json`, this script runs unchanged on any PSU and DMM family that defines `set_voltage`, `set_current_limit`, and `measure_vdc` — swapping instruments only requires updating the workbench file.
