@@ -1,4 +1,4 @@
-# eewBackbone Reference
+# eewBackbone
 
 `core/eewBackbone.json` is the vendor-neutral SCPI command database used by all scripts and the GUI. `core/eewBackbone.py` loads it and exposes three functions used everywhere.
 

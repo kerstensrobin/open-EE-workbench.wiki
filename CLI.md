@@ -1,4 +1,4 @@
-# CLI Scripts
+# CLI
 
 All scripts run directly with Python and use the active workbench by default. Pass `--workbench <name>` to any script to override.
 

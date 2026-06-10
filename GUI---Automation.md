@@ -1,4 +1,4 @@
-# Automation Tests
+# GUI - Automation
 
 The **Automation** tab provides a set of ready-made parametric tests that work with any combination of supported instruments. Results are auto-saved as CSV to `./results/`.
 
@@ -59,5 +59,5 @@ Results are saved as `./results/<test_name>_<timestamp>.csv`. Screenshots (where
 
 ## See also
 
-- [[Plot Specific]] — purpose-built transistor characterisation with a live canvas plot
-- [[Sandbox]] — build your own parametric test without writing code
+- [[GUI - Plot Specific]] — purpose-built transistor characterisation with a live canvas plot
+- [[GUI - Sandbox]] — build your own parametric test without writing code

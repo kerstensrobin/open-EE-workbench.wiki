@@ -1,4 +1,4 @@
-# Test Types
+# About Testing
 
 This page explains the engineering context behind each test available in open-EE-workbench — what it measures, why you'd run it, and what the results tell you.
 
@@ -9,7 +9,7 @@ For configuration details and parameter references, see the linked pages.
 ## DC Sweep
 
 **Tab:** Automation → DC Sweep  
-→ [[Automation Tests]]
+→ [[GUI - Automation]]
 
 A DC sweep steps a PSU through a voltage or current range and records measurements at each point. It is the most general-purpose test in the toolkit.
 
@@ -31,7 +31,7 @@ A DC sweep steps a PSU through a voltage or current range and records measuremen
 ## PSU Interrupt Transient
 
 **Tab:** Automation → PSU Interrupt  
-→ [[Automation Tests]]
+→ [[GUI - Automation]]
 
 The supply voltage is held at V1, switched off or to a different level (V2) for a defined interrupt duration, then restored to V3. A scope captures the voltage and current waveform during the transient.
 
@@ -49,7 +49,7 @@ The supply voltage is held at V1, switched off or to a different level (V2) for 
 ## AC Frequency Sweep
 
 **Tab:** Automation → AC Sweep  
-→ [[Automation Tests]]
+→ [[GUI - Automation]]
 
 An AWG steps through a list of frequencies while a scope or DMM measures the output amplitude at each step. The result is an amplitude-vs-frequency table — a Bode magnitude plot.
 
@@ -67,7 +67,7 @@ An AWG steps through a list of frequencies while a scope or DMM measures the out
 ## DMM Logger
 
 **Tab:** Automation → DMM Logger  
-→ [[Automation Tests]]
+→ [[GUI - Automation]]
 
 Continuously reads one measurement (voltage, current, resistance, or temperature via an appropriate probe) from a DMM and logs it with a timestamp.
 
@@ -84,7 +84,7 @@ Continuously reads one measurement (voltage, current, resistance, or temperature
 ## Waveform Analysis
 
 **Tab:** Automation → Waveform Analysis  
-→ [[Automation Tests]]
+→ [[GUI - Automation]]
 
 Applies a waveform from an AWG, autoscales the scope, and automatically measures frequency, Vpp, rise time, fall time, and overshoot. Saves a screenshot and a CSV of results.
 
@@ -111,7 +111,7 @@ The Automation tab covers generic parametric tests where the output columns and 
 ## Static Characteristic (IV Curve)
 
 **Tab:** Plot Specific → Static Characteristic  
-→ [[Plot Specific]]
+→ [[GUI - Plot Specific]]
 
 Sweeps the collector-emitter (V_CE) or drain-source (V_DS) voltage while holding base current or gate voltage at a series of fixed levels. Produces a family of I_C / I_D curves on a single canvas — the transistor's output characteristic.
 
@@ -131,7 +131,7 @@ Sweeps the collector-emitter (V_CE) or drain-source (V_DS) voltage while holding
 ## Transfer Characteristic
 
 **Tab:** Plot Specific → Transfer Characteristic  
-→ [[Plot Specific]]
+→ [[GUI - Plot Specific]]
 
 Holds the collector/drain at a fixed bias voltage and sweeps the base-emitter (V_BE) or gate-source (V_GS) voltage. Plots I_C / I_D vs gate/base voltage — the transistor's transconductance curve.
 
@@ -148,7 +148,7 @@ Holds the collector/drain at a fixed bias voltage and sweeps the base-emitter (V
 ## Sandbox (Custom Tests)
 
 **Tab:** Sandbox  
-→ [[Sandbox]]
+→ [[GUI - Sandbox]]
 
 A general-purpose parametric test builder. You define the loops (what to sweep and how) and the actions (what to measure at each step). Any combination of instruments can be used.
 

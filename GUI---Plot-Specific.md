@@ -1,4 +1,4 @@
-# Plot Specific
+# GUI - Plot Specific
 
 The **Plot Specific** tab houses tests that each produce a specific, well-defined plot — the kind of curve you would find in a component datasheet or characterisation report. Unlike the generic Automation tests (which produce configurable data tables), each test here has a fixed, opinionated output: known axis meanings, a live canvas, and a result you can read directly without post-processing.
 

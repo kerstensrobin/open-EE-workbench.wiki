@@ -1,4 +1,4 @@
-# Sandbox
+# GUI - Sandbox
 
 The **Sandbox** tab lets you build arbitrary parametric test sequences without writing code. Tests are defined as a pipeline of **loop columns** followed by an **actions column**.
 
@@ -95,4 +95,4 @@ Tests are saved as JSON (`💾 Save`) and reloaded with `📂 Load`. The format 
 
 ## Cross-compatibility
 
-All instrument commands go through `core/eewBackbone.json`. A Sandbox test built against a Keysight PSU will run unchanged on any PSU family that defines the same SCPI operations. See [[eewBackbone Reference]] for details.
+All instrument commands go through `core/eewBackbone.json`. A Sandbox test built against a Keysight PSU will run unchanged on any PSU family that defines the same SCPI operations. See [[eewBackbone]] for details.

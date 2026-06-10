@@ -1,4 +1,4 @@
-# Workbench and Instruments
+# Workbench & Instruments
 
 ## Workbench files
 
@@ -115,7 +115,7 @@ On confirm the workbench file is updated immediately and the new SCPI family act
 
 ### Adding permanent support
 
-If you find yourself manually assigning the same instrument repeatedly, the right fix is to add its IDN pattern to `core/eewBackbone.json`. See [[eewBackbone Reference]] for how.
+If you find yourself manually assigning the same instrument repeatedly, the right fix is to add its IDN pattern to `core/eewBackbone.json`. See [[eewBackbone]] for how.
 
 ---
 
