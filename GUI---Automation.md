@@ -45,7 +45,21 @@ Parameters: start / stop frequency, steps per decade, settle time, measurement s
 
 ## DMM Logger
 
-Continuously reads one measurement from a DMM and logs it with a timestamp. Useful for temperature monitoring, slow drift measurements, or anything that needs a long time-series record.
+![DMM Logger](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/dmmlogger.png)
+
+Logs measurements from one or more DMMs and PSU output channels at a fixed interval. Each channel is independently enabled and can be assigned its own measurement mode.
+
+**Channels:** any combination of connected DMMs (VDC, VAC, IDC, IAC, Ω 2W/4W, frequency, capacitance) and PSU output channels (voltage, current, or power). PSU channels are listed per output — a 3-channel PSU appears as three independent rows.
+
+**Timing:**
+- **Interval** — time between samples in seconds
+- **Duration** — total run time in seconds; tick **∞** to run until manually stopped
+
+**Views:** switch between **Time Series** (live scrolling chart) and **Histogram** (distribution with adjustable bin count). Both can be exported as PNG.
+
+Measurement resolution is automatically matched to the interval: FAST for short intervals, MED for moderate, SLOW (highest accuracy) for long ones — on instruments that support it (e.g. EDU34450A).
+
+Results are saved to `./results/dmm_logger_<timestamp>.csv` and shown live in the results table below the chart.
 
 ---
 
