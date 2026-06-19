@@ -46,6 +46,34 @@ Cards show a connection status dot (amber = pending, green = connected, red = er
 
 ---
 
+## Scope measurements
+
+The scope card has a **Measurements** section where you can add any number of measurement slots and poll them continuously.
+
+### Adding measurements
+
+Use the channel selector and measurement type dropdown at the bottom of the Measurements section, then click **+ Add**. Each slot shows the channel badge, measurement label, and live value. Slots can be removed individually with the **×** button.
+
+Available measurement types: V p-p, Vmax, Vmin, V avg, V rms, Frequency, Period, Rise time, Fall time, Duty cycle.
+
+### Executing
+
+Click **▷ Execute** to start continuous polling. The button turns into **■ Stop**. Use the interval dropdown (200 ms – 5 s) to control how often the scope is queried.
+
+### Max slots
+
+The **Max slots** dropdown (default **4**) tells the app how many measurements your scope can display simultaneously. Most scopes support 4–5 on-screen measurement items at once.
+
+**How it works:**
+
+- On the first poll, or whenever the measurement list changes, the app sends a *setup* batch: it clears the scope's display items and registers each measurement. This is what causes the scope's measurement overlay to update.
+- On every subsequent poll it sends *query-only* commands — no re-registration, just the reads. This is significantly faster and avoids unnecessary SCPI chatter.
+- If the number of active measurement slots exceeds **Max slots**, the scope cannot hold all of them on screen at once, so a full setup is sent on every poll.
+
+Set Max slots to match your scope's actual limit to get the fastest continuous refresh with the fewest commands sent.
+
+---
+
 ## Bench state — save, load, reset
 
 Once instruments are connected, a state bar appears above the instrument grid with three actions.
@@ -95,6 +123,30 @@ Saved states live in `workbench_states/` at the project root as plain JSON. The 
   }
 }
 ```
+
+---
+
+## Log panel
+
+The log panel on the right side of every tab shows timestamped messages from the backend — connections, warnings, errors, and SCPI activity.
+
+### Resizing
+
+Drag the left edge of the log panel to resize it. The width is saved to browser `localStorage` and restored on next launch.
+
+### Verbose SCPI log
+
+Click the **SCPI** toggle button in the log panel header to enable verbose mode. When active, every SCPI command sent to any instrument is shown in the log with its full command string and response:
+
+```
+→ [scope]  :MEAS:FREQ? (@1)  ←  1.000010E+03
+→ [psu]    VOLT 5.0000,(@1)
+→ [dmm]    MEAS:VOLT:DC?  ←  +4.99987E+00
+```
+
+Each entry is labelled with the instrument role (`scope`, `psu`, `awg`, `dmm`, `auto` for automation tests). PSU background polling (V/I readback) is intentionally excluded to avoid flooding the log.
+
+Verbose mode is off by default and only active while the toggle is on — it has no effect on instrument communication speed.
 
 ---
 

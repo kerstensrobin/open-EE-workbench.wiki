@@ -21,6 +21,8 @@ python core/nachoVisa.py --debug                # verbose output
 
 `--fix-udev` creates `/etc/udev/rules.d/70-usbtmc.rules` so PyVISA-py can access USBTMC instruments without root. Run once, then re-plug USB instruments.
 
+**Duplicate resource strings:** PyVISA-py's built-in discovery and nachoVisa's own LAN probe can find the same instrument under two slightly different resource strings (e.g. `TCPIP::192.168.1.50::INSTR` and `TCPIP0::192.168.1.50::inst0::INSTR`). nachoVisa deduplicates by serial number after the `*IDN?` query, so each physical instrument appears only once in the saved workbench.
+
 ---
 
 ## core/setWorkbench.py — Apply instrument state
