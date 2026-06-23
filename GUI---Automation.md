@@ -63,6 +63,26 @@ Results are saved to `./results/dmm_logger_<timestamp>.csv` and shown live in th
 
 ---
 
+## Battery Capacity
+
+![Battery Capacity](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/batterycapacity.png)
+
+Discharges a battery at a constant current using an electronic load and records voltage, current, power, and accumulated capacity (mAh) at each poll interval. The test stops automatically when the terminal voltage drops to the cutoff threshold or the maximum duration is reached.
+
+**Parameters:**
+- **Discharge I** — constant discharge current in amps
+- **Cutoff voltage** — terminal voltage at which the test stops (V)
+- **Poll interval** — time between measurements in seconds
+- **Max duration** — safety time limit in hours
+
+**Output columns:** `ELAPSED_S`, `VOLTAGE_V`, `CURRENT_A`, `POWER_W`, `CAPACITY_MAH`
+
+The live chart shows voltage (left axis, red) and accumulated capacity (right axis, blue) against elapsed time. Results are saved to `./results/battery_capacity_<timestamp>.csv` and can be exported via the **Export CSV** button.
+
+**Requires:** electronic load (role: `load`). Optionally a PSU can be used to pre-charge the battery before the test.
+
+---
+
 ## Waveform Analysis
 
 Configures a scope and AWG for a standard signal path test: applies a waveform, autoscales the scope, and records frequency, Vpp, rise time, overshoot, and a screenshot.
