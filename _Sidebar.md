@@ -8,4 +8,5 @@
 ### - [[GUI - Automation]]
 ### - [[GUI - Plot Specific]]
 ### - [[GUI - Sandbox]]
+### - [[Python Scripting]]
 ### - [[About Testing]]
