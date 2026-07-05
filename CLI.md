@@ -87,13 +87,13 @@ These run independently without the GUI.
 `open_by_role()` returns an `Instrument` object — the open VISA connection and the SCPI command set for that specific instrument, bundled together. Use `.scpi_dispatch()` to send named operations; it looks up the correct SCPI strings in `eewBackbone.json`, fills in any placeholders, and sends them over the connection.
 
 ```python
-import pyvisa
+from nachoVisa import open_resource_manager
 from workbench import load_workbench, open_by_role
 
 # Load the active workbench (workbenches/active.json).
 # Pass a name to use a different one: load_workbench("portable_rig")
 wb = load_workbench()
-rm = pyvisa.ResourceManager("@py")
+rm = open_resource_manager()
 
 # open_by_role opens the VISA connection for the instrument with that role and
 # loads its SCPI command set from eewBackbone.json using the family_id stored

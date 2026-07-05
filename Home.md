@@ -36,6 +36,10 @@ Re-plug your USB instruments after running this. You only need to do it once.
 
 If you run the GUI first and hit permission errors, the scan window has a **Fix udev permissions** button that shows the exact command to run.
 
+### 2b. Windows: USB instrument not found?
+
+Windows normally needs no setup at all — see [[Windows USB Setup]] if a scan finds no USB instruments. If you run the GUI first, the scan window links straight to that page.
+
 ### 3. Scan your bench
 
 ```bash
@@ -92,6 +96,7 @@ Or use the workbench selector dropdown in the GUI nav bar.
 | [[eewBackbone]] | SCPI command database: structure, inheritance, adding new instruments |
 | [[Workbench and Instruments]] | Workbench files, instrument roles, GUI workbench tab, manual assignment |
 | [[CLI]] | nachoVisa.py, setWorkbench.py, and standalone scripts |
+| [[Windows USB Setup]] | Why Windows usually needs no setup, and the Zadig fix for the rare case that does |
 | [[GUI - Automation]] | Built-in parametric tests: DC sweep, PSU interrupt, AC sweep, DMM logger |
 | [[GUI - Plot Specific]] | Datasheet-style plots with live canvas — IV Curve, Transfer Characteristic |
 | [[GUI - Sandbox]] | Build custom tests with the column-based pipeline editor |
