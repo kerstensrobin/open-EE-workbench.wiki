@@ -12,7 +12,7 @@ If no system VISA implementation is installed, `install.py` bundles a `libusb-1.
 
 ## When you actually need to do something
 
-If a scan finds no USB instruments, and you don't have any vendor VISA software installed, the likely cause is that Windows' in-box USBTMC class driver has already claimed the instrument's USB interface. `pyvisa-py`'s USB backend can't share that — it needs the interface bound to WinUSB instead.
+If a scan finds no USB instruments, and you don't have any vendor VISA software installed, the likely cause is that Windows' in-box USBTMC class driver has already claimed the instrument's USB interface. `pyvisa-py`'s USB backend can't share that — it needs the interface bound to WinUSB instead. Note that connecting your instruments using LAN bypasses this issue altogether.
 
 This is a **one-time step per instrument**, not something you redo on every reconnect.
 
