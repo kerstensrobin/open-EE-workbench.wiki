@@ -81,20 +81,37 @@ Continuously reads one measurement (voltage, current, resistance, or temperature
 
 ---
 
-## Waveform Analysis
+## PSU Logger
 
-**Tab:** Automation → Waveform Analysis  
+**Tab:** Automation → PSU Logger  
 → [[GUI - Automation]]
 
-Applies a waveform from an AWG, autoscales the scope, and automatically measures frequency, Vpp, rise time, fall time, and overshoot. Saves a screenshot and a CSV of results.
+Applies voltage / current-limit setpoints to one or more PSU channels (optional) and logs voltage, current, and power at a fixed interval.
 
-**Why:** Signal integrity and timing parameters are often checked repetitively — incoming inspection, production test, or regression testing after a design change. Automating the scope setup and measurement sequence removes human variability and saves time.
+**Why:** Many PSU-driven investigations are less about a single reading than about behaviour over time — how a circuit's draw changes as it warms up, as a capacitor charges, or as a load cycles. Splitting Set / Run into separate actions also lets you drive a circuit to a known state and only start logging once it's settled.
 
 **Common uses:**
-- **Signal integrity check** — quickly verify rise/fall times and overshoot on a digital signal at the board output
-- **Clock accuracy** — measure frequency against a nominal value
-- **Driver characterisation** — compare output waveform shape across voltage, temperature, or load conditions
-- **Pass/fail screening** — record waveform parameters across a batch of boards to catch outliers
+- **Inrush / startup profiling** — log current draw for the first seconds after enabling output
+- **Multi-rail tracking** — log several PSU channels simultaneously to check sequencing or relative loading
+- **Idle vs. active power** — compare steady-state draw across operating modes
+- **Long-run power monitoring** — leave logging running (∞ duration) during an extended test on other equipment
+
+---
+
+## Battery Capacity
+
+**Tab:** Automation → Battery Capacity  
+→ [[GUI - Automation]]
+
+An electronic load discharges a battery or pack at a fixed current until it reaches a cutoff voltage (or a maximum duration elapses), logging voltage, current, power, and running capacity in mAh.
+
+**Why:** Capacity is the headline spec for any battery, but it can only be measured directly — by discharging a known current and integrating over time. A controlled, repeatable discharge test is the standard way to verify a cell or pack meets its rated capacity, or to compare cells before selecting one for a design.
+
+**Common uses:**
+- **Cell/pack qualification** — verify actual capacity against the datasheet rating
+- **Ageing / cycle-life tracking** — repeat the same discharge profile over a cell's life and watch capacity fade
+- **Cutoff voltage selection** — observe the discharge curve to pick a safe cutoff for a given chemistry
+- **Comparative testing** — discharge multiple cells under identical conditions to rank them
 
 ---
 

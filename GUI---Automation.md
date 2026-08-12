@@ -83,9 +83,26 @@ The live chart shows voltage (left axis, red) and accumulated capacity (right ax
 
 ---
 
-## Waveform Analysis
+## PSU Logger
 
-Configures a scope and AWG for a standard signal path test: applies a waveform, autoscales the scope, and records frequency, Vpp, rise time, overshoot, and a screenshot.
+![PSU Logger](https://github.com/kerstensrobin/open-EE-workbench/raw/main/screenshots/psu_logger.png)
+
+Sets PSU channel voltage(s) and logs current draw / power in real time. Each channel row can be left at its existing setpoint (leave V / I lim blank) or driven to a new one before logging starts.
+
+**Actions:**
+- **Set** — apply the configured voltage / current-limit setpoints and enable outputs, without logging
+- **Run** — start logging on the currently-enabled outputs without changing setpoints
+- **Set & Run** — apply setpoints, enable outputs, then log
+
+**Channels:** any combination of connected PSU output channels; each has its own voltage / current-limit fields and a per-channel **chart data** dropdown to pick which of V / I / Power is plotted live. Only checked channels are queried and logged.
+
+**Timing:** Update rate (default 0.5 s) and duration (or **∞** to run until stopped). Actual sample interval is bounded by SCPI round-trip time — two queries per logged channel per iteration — so it can run slower than the requested rate on multi-channel setups.
+
+Tick **Keep output ON after run** to skip the automatic power-off when the test ends.
+
+Power is computed as V × I on the host rather than queried, since not every PSU family exposes a `measure_power` command.
+
+Results are saved to `./results/psu_logger_<timestamp>.csv`.
 
 ---
 
