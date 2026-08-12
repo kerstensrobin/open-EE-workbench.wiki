@@ -60,7 +60,7 @@ python core/nachoVisa.py --debug                   # verbose output
 
 You can also scan from the GUI: any tab has a **Scan** button in the nav bar that opens the scan window.
 
-![Instrument scan window](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/scan.png)
+![Instrument scan window](https://github.com/kerstensrobin/open-EE-workbench/raw/main/screenshots/scan.png)
 
 ### 4. Launch the GUI
 

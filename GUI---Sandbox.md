@@ -2,7 +2,7 @@
 
 The **Sandbox** tab lets you build arbitrary parametric test sequences without writing code. A test is a list of **steps** executed top-to-bottom, with **loops** overlaid to repeat ranges of steps.
 
-![Sandbox tab](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/sandbox.png)
+![Sandbox tab](https://github.com/kerstensrobin/open-EE-workbench/raw/main/screenshots/sandbox.png)
 
 ---
 

@@ -42,7 +42,7 @@ When you load a workbench, the GUI shows one card per instrument. Each card has 
 
 Cards show a connection status dot (amber = pending, green = connected, red = error). The connection status of an instrument does not affect other instruments.
 
-![Workbench tab with connected instruments](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/workbench.png)
+![Workbench tab with connected instruments](https://github.com/kerstensrobin/open-EE-workbench/raw/main/screenshots/workbench.png)
 
 ---
 

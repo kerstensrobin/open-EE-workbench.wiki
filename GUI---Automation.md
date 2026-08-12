@@ -6,7 +6,7 @@ The **Automation** tab provides a set of ready-made parametric tests that work w
 
 ## DC Sweep
 
-![DC Sweep](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/dcsweep.png)
+![DC Sweep](https://github.com/kerstensrobin/open-EE-workbench/raw/main/screenshots/dcsweep.png)
 
 Sweeps one or more PSU channels across a voltage or current range and records measurements at each step.
 
@@ -25,7 +25,7 @@ Sweeps one or more PSU channels across a voltage or current range and records me
 
 ## PSU Interrupt Transient
 
-![PSU Interrupt Transient](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/psuinterrupt.png)
+![PSU Interrupt Transient](https://github.com/kerstensrobin/open-EE-workbench/raw/main/screenshots/psuinterrupt.png)
 
 Captures the transient response of a circuit when the supply voltage is interrupted or stepped.
 
@@ -35,7 +35,7 @@ The outer loop sweeps interrupt duration (or a second voltage level); the inner 
 
 ## AC Frequency Sweep
 
-![AC Frequency Sweep](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/acsweep.png)
+![AC Frequency Sweep](https://github.com/kerstensrobin/open-EE-workbench/raw/main/screenshots/acsweep.png)
 
 Steps an AWG/FGen through a frequency range while measuring amplitude at each step with a scope or DMM. Produces a Bode-style amplitude-vs-frequency table.
 
@@ -45,7 +45,7 @@ Parameters: start / stop frequency, steps per decade, settle time, measurement s
 
 ## DMM Logger
 
-![DMM Logger](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/dmmlogger.png)
+![DMM Logger](https://github.com/kerstensrobin/open-EE-workbench/raw/main/screenshots/dmmlogger.png)
 
 Logs measurements from one or more DMMs and PSU output channels at a fixed interval. Each channel is independently enabled and can be assigned its own measurement mode.
 
@@ -65,7 +65,7 @@ Results are saved to `./results/dmm_logger_<timestamp>.csv` and shown live in th
 
 ## Battery Capacity
 
-![Battery Capacity](https://github.com/kerstensrobin/open-EE-workbench/raw/main/images/batterycapacity.png)
+![Battery Capacity](https://github.com/kerstensrobin/open-EE-workbench/raw/main/screenshots/batterycapacity.png)
 
 Discharges a battery at a constant current using an electronic load and records voltage, current, power, and accumulated capacity (mAh) at each poll interval. The test stops automatically when the terminal voltage drops to the cutoff threshold or the maximum duration is reached.
 
