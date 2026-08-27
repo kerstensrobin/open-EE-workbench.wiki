@@ -98,6 +98,6 @@ Or use the workbench selector dropdown in the GUI nav bar.
 | [[CLI]] | nachoVisa.py, setWorkbench.py, and standalone scripts |
 | [[Windows USB Setup]] | Why Windows usually needs no setup, and the Zadig fix for the rare case that does |
 | [[GUI - Automation]] | Built-in parametric tests: DC sweep, PSU interrupt, AC sweep, DMM logger |
-| [[GUI - Plot Specific]] | Datasheet-style plots with live canvas — IV Curve, Transfer Characteristic |
+| [[GUI - Plot Specific]] | Datasheet-style plots with live canvas — IV Curve, Transfer Characteristic, DC Current Gain, Saturation Voltage, On-Resistance |
 | [[GUI - Sandbox]] | Build custom tests with the column-based pipeline editor |
 | [[About Testing]] | Engineering context for every test: what it measures and when to use it |
