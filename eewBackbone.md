@@ -1,6 +1,6 @@
 # eewBackbone
 
-`core/eewBackbone.json` is the vendor-neutral SCPI command database used by all scripts and the GUI. `core/eewBackbone.py` loads it and exposes three functions used everywhere.
+`src/core/eewBackbone.json` is the vendor-neutral SCPI command database used by all scripts and the GUI. `src/core/eewBackbone.py` loads it and exposes three functions used everywhere.
 
 ---
 
@@ -119,7 +119,7 @@ When adding a non-Keysight instrument, the recommended approach is to find the c
 
 ## Adding a new instrument
 
-1. Open `core/eewBackbone.json`
+1. Open `src/core/eewBackbone.json`
 2. Add an entry to the `"families"` array:
    - Set a unique `id` (e.g. `"rigol_dp711"`)
    - Set `type`, `vendor`, `series`, `patterns`

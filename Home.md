@@ -8,15 +8,24 @@ Built on PyVISA and PyVISA-py with SCPI dialect coverage across 69 instrument fa
 
 ## Setup
 
-### 1. Clone and install
+### 1. Download and install
+
+Download the repository (green **Code** button → **Download ZIP**, then unzip) or clone it:
 
 ```bash
 git clone https://github.com/kerstensrobin/open-EE-workbench
-cd open-EE-workbench
-python install.py
 ```
 
-`install.py` installs all required Python packages and, on Linux, creates a `.desktop` launcher so the app appears in your application menu.
+Then run the installer for your system — it's the only install file in the folder:
+
+| | |
+|---|---|
+| **Windows** | Double-click **`install-windows.bat`** and click **Install** in the window that opens. No Python yet? It offers to install it for you (via `winget`). |
+| **Mac / Linux** | In a terminal, in the project folder: **`bash install-linux-mac.sh`** |
+
+The installer creates a virtual environment (`.venv/`) with all required Python packages, and writes the start file for your system into the project folder: **`open-eew.bat`** on Windows, **`open-eew`** on Mac / Linux. On Windows it also offers to install the USB instrument driver (see [[Windows USB Setup]]); on Linux it can add the app to your application menu.
+
+When the Windows installer finishes, click **Start open-EE-workbench** — from then on, double-click `open-eew.bat`.
 
 **Required packages** (installed automatically):
 `pyvisa`, `pyvisa-py`, `pyusb`, `pyserial`, `flask`, `flask-socketio`, `pywebview`
@@ -29,7 +38,7 @@ python install.py
 On Linux, USBTMC devices (scopes, AWGs, PSUs over USB) need a udev rule so PyVISA-py can access them without root:
 
 ```bash
-python core/nachoVisa.py --fix-udev
+python src/core/nachoVisa.py --fix-udev
 ```
 
 Re-plug your USB instruments after running this. You only need to do it once.
@@ -43,19 +52,19 @@ Windows normally needs no setup at all — see [[Windows USB Setup]] if a scan f
 ### 3. Scan your bench
 
 ```bash
-python core/nachoVisa.py
+python src/core/nachoVisa.py
 ```
 
-This queries every USB and LAN VISA instrument it can find, identifies them against the [[eewBackbone]] database, and saves the result as a **workbench file** in `workbenches/`. You name the workbench (e.g. `lab_desk`, `portable_rig`) and it becomes the active workbench used by all scripts and the GUI.
+This queries every USB and LAN VISA instrument it can find, identifies them against the [[eewBackbone]] database, and saves the result as a **workbench file** in `src/workbenches/`. You name the workbench (e.g. `lab_desk`, `portable_rig`) and it becomes the active workbench used by all scripts and the GUI.
 
 Common options:
 
 ```bash
-python core/nachoVisa.py --usb-only                # skip LAN scan
-python core/nachoVisa.py --host 192.168.1.50       # probe a specific IP
-python core/nachoVisa.py --subnet 192.168.1.0/24   # scan a subnet
-python core/nachoVisa.py --save my_lab             # save without prompting
-python core/nachoVisa.py --debug                   # verbose output
+python src/core/nachoVisa.py --usb-only                # skip LAN scan
+python src/core/nachoVisa.py --host 192.168.1.50       # probe a specific IP
+python src/core/nachoVisa.py --subnet 192.168.1.0/24   # scan a subnet
+python src/core/nachoVisa.py --save my_lab             # save without prompting
+python src/core/nachoVisa.py --debug                   # verbose output
 ```
 
 You can also scan from the GUI: any tab has a **Scan** button in the nav bar that opens the scan window.
@@ -68,21 +77,23 @@ You can also scan from the GUI: any tab has a **Scan** button in the nav bar tha
 ./open-eew                      # Linux / macOS — native PyWebView window
 ./open-eew --browser            # open in system browser instead
 ./open-eew gu128desk            # pre-load a named workbench
-open-eew.bat                    # Windows
+open-eew.bat                    # Windows (double-click)
 ```
 
-Or directly:
+On Windows the app runs without a console window; its output goes to `results/open-eew.log`. The app shuts itself down about 30 seconds after its last window is closed. If the window says the backend has stopped, start `open-eew.bat` again.
+
+Or directly, with the virtual environment's Python (`.venv\Scripts\python.exe` on Windows, `.venv/bin/python` elsewhere):
 
 ```bash
-python app.py
-python app.py --browser
-python app.py --port 5173       # use a different port
+python src/app.py
+python src/app.py --browser
+python src/app.py --port 5173       # use a different port
 ```
 
 ### 5. Switch workbenches
 
 ```bash
-python core/nachoVisa.py --set-active my_other_lab
+python src/core/nachoVisa.py --set-active my_other_lab
 ```
 
 Or use the workbench selector dropdown in the GUI nav bar.

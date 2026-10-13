@@ -4,19 +4,19 @@ All scripts run directly with Python and use the active workbench by default. Pa
 
 ---
 
-## core/nachoVisa.py — Instrument scanner
+## src/core/nachoVisa.py — Instrument scanner
 
 Scans USB and LAN for VISA instruments, identifies them, and saves a workbench file.
 
 ```bash
-python core/nachoVisa.py                        # scan USB + LAN, prompt for name
-python core/nachoVisa.py --usb-only             # skip LAN scan
-python core/nachoVisa.py --host 192.168.1.50    # probe a specific IP
-python core/nachoVisa.py --subnet 192.168.1.0/24
-python core/nachoVisa.py --save my_lab          # save without prompting
-python core/nachoVisa.py --set-active my_lab    # switch active workbench
-python core/nachoVisa.py --fix-udev             # write udev rules (Linux)
-python core/nachoVisa.py --debug                # verbose output
+python src/core/nachoVisa.py                        # scan USB + LAN, prompt for name
+python src/core/nachoVisa.py --usb-only             # skip LAN scan
+python src/core/nachoVisa.py --host 192.168.1.50    # probe a specific IP
+python src/core/nachoVisa.py --subnet 192.168.1.0/24
+python src/core/nachoVisa.py --save my_lab          # save without prompting
+python src/core/nachoVisa.py --set-active my_lab    # switch active workbench
+python src/core/nachoVisa.py --fix-udev             # write udev rules (Linux)
+python src/core/nachoVisa.py --debug                # verbose output
 ```
 
 `--fix-udev` creates `/etc/udev/rules.d/70-usbtmc.rules` so PyVISA-py can access USBTMC instruments without root. Run once, then re-plug USB instruments.
@@ -25,16 +25,16 @@ python core/nachoVisa.py --debug                # verbose output
 
 ---
 
-## core/setWorkbench.py — Apply instrument state
+## src/core/setWorkbench.py — Apply instrument state
 
 Drives all instruments in the active workbench to a specified state defined in a config JSON file.
 
 > **GUI equivalent:** The **Save state / Load state / Reset all** bar in the Workbench tab covers the same workflow interactively. Use `setWorkbench.py` for headless / scripted operation or when the GUI is not running. See [[Workbench and Instruments#bench-state--save-load-reset]].
 
 ```bash
-python core/setWorkbench.py                     # apply workbench_config.json
-python core/setWorkbench.py --set foo.json      # apply a specific config file
-python core/setWorkbench.py --reset-bench       # safe defaults on all instruments
+python src/core/setWorkbench.py                     # apply workbench_config.json
+python src/core/setWorkbench.py --set foo.json      # apply a specific config file
+python src/core/setWorkbench.py --reset-bench       # safe defaults on all instruments
 ```
 
 `--reset-bench` zeroes outputs and disables all channels without needing a config file. The state files saved by the GUI (`workbench_states/*.json`) use a compatible format and can be passed to `--set`.
@@ -90,7 +90,7 @@ These run independently without the GUI.
 from nachoVisa import open_resource_manager
 from workbench import load_workbench, open_by_role
 
-# Load the active workbench (workbenches/active.json).
+# Load the active workbench (src/workbenches/active.json).
 # Pass a name to use a different one: load_workbench("portable_rig")
 wb = load_workbench()
 rm = open_resource_manager()
@@ -103,7 +103,7 @@ dmm = open_by_role(rm, wb, "dmm")
 
 # scpi_dispatch("operation", placeholder=value, ...) sends the SCPI command(s)
 # for that operation and returns the response string for queries, or None for writes.
-# Operation names and their SCPI expansions are defined in core/eewBackbone.json.
+# Operation names and their SCPI expansions are defined in src/core/eewBackbone.json.
 psu.scpi_dispatch("set_current_limit", ch=1, value="0.5")  # 500 mA limit
 psu.scpi_dispatch("output_on", ch=1)
 

@@ -102,6 +102,25 @@ cmds = get_command.__module__  # just to check it loaded
 print(list(fam.get('commands', {}).keys()) if fam else "no family")
 ```
 
+### Opening an instrument yourself with pyvisa
+
+Standalone scripts (such as the ones in `src/scripts/`) open instruments themselves:
+
+```python
+import pyvisa
+rm = pyvisa.ResourceManager()
+dmm = rm.open_resource("USB0::0x2A8D::0x8E01::CN12345678::INSTR")
+```
+
+This works in the Python tab too. But a USB instrument can only have one open session at a time. If the **Workbench** tab is already connected to the instrument the script opens, a popup asks:
+
+> The Workbench tab is currently using … Disconnect it and open the instrument from this script instead?
+
+- **Disconnect & continue** disconnects the Workbench tab from all instruments, returns them to front-panel control, and lets the script open the instrument. Reconnect from the Workbench tab when the script is done.
+- **Cancel** stops the script with an error and leaves the Workbench connected.
+
+The check recognises the same instrument however its address is written: hex (`0x2A8D`) or decimal (`10893`) IDs, with or without the board number or the `::0` interface number. It also covers instruments opened through pymeasure. If you don't need your own session, use the Workbench's connection instead (`resources`, `_find_instrument`, see above). Then no popup appears and the Workbench stays connected.
+
 ---
 
 ## Iterating over all instruments

@@ -8,7 +8,7 @@ Unlike Linux, Windows normally needs **no setup at all** for USB instruments. Th
 
 PyVISA automatically prefers a system VISA implementation (NI-VISA, Keysight IO Libraries, Rigol Ultra Sigma, R&S VISA, ...) if one is installed, since that talks to whatever driver is already bound to your instrument. If you already use any vendor's own software with your instruments, this covers you with zero extra steps.
 
-If no system VISA implementation is installed, `install.py` bundles a `libusb-1.0.dll` so the pure-Python `pyvisa-py` backend can talk to instruments directly. This works for any instrument whose USB interface isn't already claimed by another driver — which is most of them.
+If no system VISA implementation is installed, the installer (`install-windows.bat`) bundles a `libusb-1.0.dll` so the pure-Python `pyvisa-py` backend can talk to instruments directly. This works for any instrument whose USB interface isn't already claimed by another driver — which is most of them.
 
 ## When you actually need to do something
 
@@ -20,7 +20,7 @@ This is a **one-time step per instrument**, not something you redo on every reco
 
 1. Find the instrument's VID:PID. Run:
    ```bash
-   python core/nachoVisa.py --usb-only
+   python src/core/nachoVisa.py --usb-only
    ```
    This lists connected USB devices, flagging which are USBTMC-class.
 2. Download and run [Zadig](https://zadig.akeo.ie/) **as Administrator**.

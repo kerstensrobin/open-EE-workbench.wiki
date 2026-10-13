@@ -2,7 +2,7 @@
 
 ## Workbench files
 
-A workbench is a JSON file in `workbenches/` that describes your connected instruments. One is symlinked as `workbenches/active.json` — this is what the GUI and all scripts use by default.
+A workbench is a JSON file in `src/workbenches/` that describes your connected instruments. One is symlinked as `src/workbenches/active.json` — this is what the GUI and all scripts use by default.
 
 Each instrument entry looks like:
 
@@ -100,7 +100,7 @@ Click **Reset all** (with confirmation) to drive all connected instruments to sa
 - **PSU** — all channels set to 0 V / 100 mA limit, outputs off
 - **AWG** — all outputs off, instrument reset
 
-This is the GUI equivalent of `python core/setWorkbench.py --reset-bench`.
+This is the GUI equivalent of `python src/core/setWorkbench.py --reset-bench`.
 
 ### State files
 
@@ -169,13 +169,13 @@ On confirm the workbench file is updated immediately and the new SCPI family act
 
 ### Adding permanent support
 
-If you find yourself manually assigning the same instrument repeatedly, the right fix is to add its IDN pattern to `core/eewBackbone.json`. See [[eewBackbone]] for how.
+If you find yourself manually assigning the same instrument repeatedly, the right fix is to add its IDN pattern to `src/core/eewBackbone.json`. See [[eewBackbone]] for how.
 
 ---
 
 ## Instrument roles
 
-Scripts use `open_by_role(rm, wb, role)` from `core/workbench.py` to open instruments:
+Scripts use `open_by_role(rm, wb, role)` from `src/core/workbench.py` to open instruments:
 
 ```python
 from workbench import load_workbench, open_by_role
